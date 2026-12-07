@@ -14,6 +14,29 @@ java -cp out Main --essai-egalite 10    # 2 voitures de même vitesse, 10 essais
 java -cp out Main --essai-interruption  # interruption pendant join()/get() (Ex. 3)
 ```
 
+## Tests automatisés
+
+```bash
+javac -d out src/*.java test/*.java
+java -cp out TestsCourse        # code de sortie 0 si les 5 tests réussissent, 1 sinon
+```
+
+## Docker
+
+```bash
+docker build -t course-automobile .
+docker run --name course-automobile-app course-automobile          # mode --demo par défaut
+docker run --rm course-automobile --demo-threads                    # autre mode
+docker ps -a
+docker logs course-automobile-app
+docker inspect -f '{{.State.ExitCode}}' course-automobile-app
+```
+
+## Pipeline Jenkins
+
+Le `Jenkinsfile` enchaîne Checkout → Build (javac) → Test → Release → Docker Build → Deploy → Operate → Monitor.
+Il interroge le dépôt toutes les 5 minutes (Poll SCM) ; un test en échec arrête le pipeline avant Docker.
+
 ## Partie 2 – programmation concurrente
 
 | Classe | Rôle |
