@@ -19,6 +19,8 @@ public class ConsoleCourse {
                 6. Créer et configurer une course
                 7. Démarrer une course
                 8. Consulter les résultats
+                9. Démarrer une course en mode concurrent (un thread par voiture)
+                10. Démarrer une course en mode concurrent (pool de 3 threads)
                 0. Quitter
                 =========================================
                 Votre choix : """);
@@ -48,10 +50,12 @@ public class ConsoleCourse {
                     case "6" -> configurerCourse();
                     case "7" -> demarrerCourse();
                     case "8" -> afficherClassement();
+                    case "9" -> demarrerConcurrent(SimulationConcurrente.Strategie.THREAD_PAR_VOITURE);
+                    case "10" -> demarrerConcurrent(SimulationConcurrente.Strategie.POOL_FIXE);
                     case "0" -> {
                         return;
                     }
-                    default -> System.out.println("Choisis un numéro de 0 à 8.");
+                    default -> System.out.println("Choisis un numéro de 0 à 10.");
                 }
             } catch (IllegalArgumentException | IllegalStateException erreur) {
                 System.out.println("Erreur : " + erreur.getMessage());
@@ -134,6 +138,11 @@ public class ConsoleCourse {
                     course.getDistanceTotale());
             }
         });
+        afficherClassement();
+    }
+
+    private void demarrerConcurrent(SimulationConcurrente.Strategie strategie) {
+        gestionnaire.demarrerCourseConcurrente(strategie, SimulationConcurrente.DELAI_PAR_DEFAUT_MS, true);
         afficherClassement();
     }
 

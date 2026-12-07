@@ -68,6 +68,12 @@ public class GestionnaireCourse {
         getCourseCourante().simuler(afficher);
     }
 
+    /** Partie 2 : simulation concurrente (un thread par voiture ou pool fixe de 3 threads). */
+    public List<ResultatVoiture> demarrerCourseConcurrente(SimulationConcurrente.Strategie strategie,
+                                                           long delaiMs, boolean verbeux) {
+        return SimulationConcurrente.executer(getCourseCourante(), strategie, delaiMs, verbeux);
+    }
+
     public List<ResultatVoiture> consulterClassement() {
         Course course = getCourseCourante();
         if (course.getStatut() != StatutCourse.TERMINEE) {

@@ -99,6 +99,42 @@ public class Course {
         classement = List.copyOf(resultats);
     }
 
+    // ---------------------------------------------------------------- Partie 2 : mode concurrent
+
+    /** Vérifie la configuration et passe la course EN_COURS (les threads font ensuite avancer les voitures). */
+    void demarrerConcurrent() {
+        if (statut != StatutCourse.CONFIGURABLE) {
+            throw new IllegalStateException("Cette course a déjà été lancée.");
+        }
+        if (!estValide()) {
+            throw new IllegalStateException("Il faut au moins deux voitures.");
+        }
+        statut = StatutCourse.EN_COURS;
+    }
+
+    /** Fin du mode concurrent : le classement est l'ordre réel d'arrivée enregistré par les threads. */
+    void terminerConcurrent(List<ResultatVoiture> ordreArrivee) {
+        classement = List.copyOf(ordreArrivee);
+        nombreToursSimulation = 0;
+        for (ParticipationCourse participation : participants) {
+            nombreToursSimulation = Math.max(nombreToursSimulation, participation.getToursEffectues());
+        }
+        statut = StatutCourse.TERMINEE;
+    }
+
+    /** Course concurrente interrompue : retour à l'état configurable avec des participations à zéro. */
+    void annulerConcurrent() {
+        List<ParticipationCourse> neuves = new ArrayList<>();
+        for (ParticipationCourse participation : participants) {
+            neuves.add(new ParticipationCourse(participation.getVoiture()));
+        }
+        participants.clear();
+        participants.addAll(neuves);
+        nombreToursSimulation = 0;
+        classement = List.of();
+        statut = StatutCourse.CONFIGURABLE;
+    }
+
     public String getId() {
         return id;
     }
