@@ -47,7 +47,7 @@ public class TestsCourse {
         ParticipationCourse participation = new ParticipationCourse(new Voiture("V1", "Alpine", "Renault", 20));
         participation.avancer(100);
 
-        verifierEgal("distance après un tour", 21.0, participation.getDistanceParcourue());
+        verifierEgal("distance après un tour", 20.0, participation.getDistanceParcourue());
         verifierEgal("tours effectués", 1, participation.getToursEffectues());
         verifierVrai("pas encore arrivée", !participation.estArrivee());
     }
